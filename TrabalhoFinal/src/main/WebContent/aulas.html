@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar Aulas</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #e9ecef; }
+        .main-form { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        h1, h3 { text-align: center; color: #495057; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #495057; }
+        input, select, textarea { width: 100%; margin-top: 5px; padding: 10px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; }
+        .row { display: flex; gap: 15px; }
+        .col { flex: 1; }
+        button { margin-top: 20px; width: 100%; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; color: white; transition: 0.3s; }
+        .btn-schedule { background-color: #28a745; }
+        .btn-schedule:hover { background-color: #218838; }
+        .btn-update { background-color: #ffc107; color: #212529; }
+        .btn-delete { background-color: #dc3545; }
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #555; text-align: center; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Voltar ao Menu Principal</a>
+    
+    <div class="main-form">
+        <h1>Agendamento de Aulas</h1>
+        <form action="aulas" method="post">
+            <label>ID da Aula (Preencher apenas para alterar):</label>
+            <input type="number" name="id" placeholder="Gerado automaticamente no cadastro">
+
+            <div class="row">
+                <div class="col">
+                    <label>ID Aluno:</label>
+                    <input type="number" name="aluno_id" required placeholder="Consulte na tela de Alunos">
+                </div>
+                <div class="col">
+                    <label>ID Instrutor:</label>
+                    <input type="number" name="instrutor_id" required placeholder="Consulte na tela de Instrutores">
+                </div>
+            </div>
+
+            <label>ID Veículo (Opcional se Teórica):</label>
+            <input type="number" name="veiculo_id" placeholder="Deixe em branco para aula teórica">
+
+            <div class="row">
+                <div class="col">
+                    <label>Data e Hora:</label>
+                    <input type="datetime-local" name="data_aula" required>
+                </div>
+                <div class="col">
+                    <label>Duração (min):</label>
+                    <input type="number" name="duracao_minutos" value="50" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Tipo:</label>
+                    <select name="tipo">
+                        <option value="PRATICA">Prática</option>
+                        <option value="TEORICA">Teórica</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Status:</label>
+                    <select name="status">
+                        <option value="AGENDADA">Agendada</option>
+                        <option value="CONCLUIDA">Concluída</option>
+                        <option value="CANCELADA">Cancelada</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Observações:</label>
+            <textarea name="observacoes" rows="3" placeholder="Ex: Aluno teve dificuldade na baliza"></textarea>
+
+            <button type="submit" name="acao" value="cadastrar" class="btn-schedule">Agendar Aula</button>
+            <button type="submit" name="acao" value="alterar" class="btn-update">Atualizar Informações</button>
+        </form>
+
+        <hr style="margin: 30px 0;">
+
+        <h3>Consultar ou Cancelar</h3>
+        <div class="row">
+            <div class="col">
+                <form action="aulas" method="get">
+                    <input type="number" name="id_consultar" placeholder="ID da Aula">
+                    <button type="submit" style="background-color: #17a2b8; margin-top: 5px;">Buscar</button>
+                </form>
+            </div>
+            <div class="col">
+                <form action="aulas" method="post">
+                    <input type="number" name="id_remover" placeholder="ID da Aula">
+                    <button type="submit" name="acao" value="remover" class="btn-delete" style="margin-top: 5px;">Excluir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

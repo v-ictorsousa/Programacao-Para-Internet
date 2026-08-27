@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Veículos</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 350px; }
+        h2 { border-bottom: 2px solid #6610f2; padding-bottom: 10px; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px; width: 100%; border: none; border-radius: 4px; cursor: pointer; color: white; }
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Voltar ao Menu</a>
+    <h1 style="text-align: center;">Gestão de Veículos</h1>
+
+    <div class="container">
+        <div class="card">
+            <h2>Ficha do Veículo</h2>
+            <form action="veiculos" method="post">
+                <label>ID (Para edição):</label>
+                <input type="number" name="id">
+                
+                <label>Placa:</label>
+                <input type="text" name="placa" maxlength="8" required style="text-transform: uppercase;">
+                
+                <label>Modelo:</label>
+                <input type="text" name="modelo" placeholder="Ex: Gol, CB 500" required>
+                
+                <label>Marca:</label>
+                <input type="text" name="marca" placeholder="Ex: VW, Honda" required>
+                
+                <label>Ano:</label>
+                <input type="number" name="ano" required>
+                
+                <label>Categoria:</label>
+                <select name="categoria">
+                    <option value="A">A (Moto)</option>
+                    <option value="B">B (Carro)</option>
+                    <option value="C">C (Caminhão)</option>
+                    <option value="D">D (Ônibus)</option>
+                    <option value="E">E (Carreta)</option>
+                </select>
+                
+                <label>Status:</label>
+                <select name="status">
+                    <option value="DISPONIVEL">Disponível</option>
+                    <option value="EM_USO">Em Uso</option>
+                    <option value="MANUTENCAO">Manutenção</option>
+                </select>
+
+                <button type="submit" name="acao" value="cadastrar" style="background-color: #6610f2;">Salvar Veículo</button>
+                <button type="submit" name="acao" value="alterar" style="background-color: #ffc107; color: black;">Atualizar</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Controle</h2>
+            <form action="veiculos" method="get">
+                <label>Buscar ID:</label>
+                <input type="number" name="id_consultar">
+                <button type="submit" style="background-color: #17a2b8;">Localizar</button>
+            </form>
+            <br><hr><br>
+            <form action="veiculos" method="post">
+                <label>Remover ID:</label>
+                <input type="number" name="id_remover">
+                <button type="submit" name="acao" value="remover" style="background-color: #dc3545;">Apagar do Sistema</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

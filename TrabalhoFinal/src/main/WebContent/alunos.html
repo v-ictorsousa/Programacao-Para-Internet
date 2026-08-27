@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Alunos</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 350px; }
+        h2 { border-bottom: 2px solid #007BFF; padding-bottom: 10px; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 0.9em; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px; width: 100%; border: none; border-radius: 4px; cursor: pointer; font-size: 1em; color: white; }
+        .btn-cadastrar { background-color: #007BFF; }
+        .btn-alterar { background-color: #ffc107; color: black; }
+        .btn-buscar { background-color: #17a2b8; }
+        .btn-remover { background-color: #dc3545; }
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Voltar ao Menu</a>
+    <h1 style="text-align: center;">Gestão de Alunos</h1>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Cadastrar / Alterar</h2>
+            <form action="alunos" method="post">
+                <label>ID (Obrigatório apenas para Alterar):</label>
+                <input type="number" name="id" placeholder="Ex: 1">
+
+                <label>Nome Completo:</label>
+                <input type="text" name="nome" required>
+
+                <label>CPF:</label>
+                <input type="text" name="cpf" maxlength="14" placeholder="000.000.000-00" required>
+
+                <label>Telefone:</label>
+                <input type="text" name="telefone">
+
+                <label>Email:</label>
+                <input type="email" name="email">
+
+                <label>Data Nascimento:</label>
+                <input type="date" name="data_nascimento" required>
+
+                <label>Categoria Desejada:</label>
+                <select name="categoria_desejada">
+                    <option value="A">A (Moto)</option>
+                    <option value="B">B (Carro)</option>
+                    <option value="AB">AB (Carro e Moto)</option>
+                    <option value="C">C (Caminhão)</option>
+                    <option value="D">D (Ônibus)</option>
+                    <option value="E">E (Carreta)</option>
+                </select>
+
+                <label>Data Matrícula:</label>
+                <input type="date" name="data_matricula" required>
+
+                <button type="submit" name="acao" value="cadastrar" class="btn-cadastrar">Cadastrar</button>
+                <button type="submit" name="acao" value="alterar" class="btn-alterar">Alterar Dados</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Consultar</h2>
+            <form action="alunos" method="get">
+                <label>ID do Aluno:</label>
+                <input type="number" name="id_consultar" required>
+                <button type="submit" class="btn-buscar">Buscar Aluno</button>
+            </form>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>Remover</h2>
+            <form action="alunos" method="post">
+                <label>ID do Aluno:</label>
+                <input type="number" name="id_remover" required>
+                <button type="submit" name="acao" value="remover" class="btn-remover">Remover Aluno</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

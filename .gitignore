@@ -1,0 +1,11 @@
+# Eclipse / Java
+.classpath
+.project
+.settings/
+build/
+bin/
+*.class
+
+# Sistema
+.DS_Store
+Thumbs.db

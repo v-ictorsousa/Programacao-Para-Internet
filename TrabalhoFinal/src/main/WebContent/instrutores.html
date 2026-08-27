@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciar Instrutores</title>
+    <style>
+        /* Reutilizando estilos básicos para consistência */
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 350px; }
+        h2 { border-bottom: 2px solid #28a745; padding-bottom: 10px; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 0.9em; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px; width: 100%; border: none; border-radius: 4px; cursor: pointer; color: white; }
+        .back-link { display: block; margin-bottom: 20px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Voltar ao Menu</a>
+    <h1 style="text-align: center;">Gestão de Instrutores</h1>
+
+    <div class="container">
+        <div class="card">
+            <h2>Dados do Instrutor</h2>
+            <form action="instrutores" method="post">
+                <label>ID (Apenas para Alterar):</label>
+                <input type="number" name="id">
+
+                <label>Nome:</label>
+                <input type="text" name="nome" required>
+
+                <label>CPF:</label>
+                <input type="text" name="cpf" maxlength="14" required>
+
+                <label>Telefone:</label>
+                <input type="text" name="telefone">
+
+                <label>Especialidade:</label>
+                <select name="especialidade">
+                    <option value="A">Categoria A</option>
+                    <option value="B">Categoria B</option>
+                    <option value="AB">Categoria AB</option>
+                    <option value="C">Categoria C</option>
+                    <option value="D">Categoria D</option>
+                    <option value="E">Categoria E</option>
+                </select>
+
+                <label>Data Contratação:</label>
+                <input type="date" name="data_contratacao" required>
+
+                <button type="submit" name="acao" value="cadastrar" style="background-color: #28a745;">Cadastrar</button>
+                <button type="submit" name="acao" value="alterar" style="background-color: #ffc107; color: black;">Alterar</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Ações Rápidas</h2>
+            <form action="instrutores" method="get">
+                <label>Consultar por ID:</label>
+                <input type="number" name="id_consultar" required>
+                <button type="submit" style="background-color: #17a2b8;">Consultar</button>
+            </form>
+            <br><hr><br>
+            <form action="instrutores" method="post">
+                <label>Remover por ID:</label>
+                <input type="number" name="id_remover" required>
+                <button type="submit" name="acao" value="remover" style="background-color: #dc3545;">Excluir</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

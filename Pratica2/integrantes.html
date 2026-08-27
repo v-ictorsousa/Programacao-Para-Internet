@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Integrantes - Café & Código</title>
+</head>
+
+<body style="background-color: #f7f3ee; font-family: Arial, sans-serif;">
+
+    <header style="background-color: #b87333; color: white; padding: 15px;">
+        <h1>Café & Código</h1>
+        <nav>
+            <a href="perfil.html" style="color: white; margin-right: 15px;">Início</a>
+            <a href="cadastro.html" style="color: white; margin-right: 15px;">Cadastro</a>
+            <a href="integrantes.html" style="color: white;">Integrantes</a>
+        </nav>
+    </header>
+
+    <section style="padding: 20px;">
+        <h2>Conheça os Integrantes</h2>
+        <p>Digite o número de matrícula de um integrante para ver sua foto.</p>
+
+        <div style="background-color: #fffaf3; border: 2px solid #b87333; padding: 20px; width: 400px; border-radius: 10px;">
+            <label for="matriculaInput">Matrícula:</label>
+            <input type="text" id="matriculaInput" placeholder="Digite a matrícula">
+            <button type="button" onclick="displayMemberPhoto()">Exibir Foto</button>
+
+            <p id="errorMessage" style="color: red;"></p>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <!-- Todas as imagens começam escondidas -->
+                <img src="images/matheus.png" id="foto1" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="Matheus">
+                <img src="images/daniel.png" id="foto2" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="Daniel">
+                <img src="images/victor.png" id="foto3" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="Victor">
+                <img src="images/joao.png" id="foto4" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="João">
+                <img src="images/tab.png" id="foto5" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="Tabchoury">
+                <img src="images/giovana.png" id="foto6" class="foto-integrante" style="display:none; border-radius: 8px; max-width: 150px; cursor: pointer;" alt="Giovana">
+
+                <p id="photoCaption" style="font-style: italic; margin-top: 5px;"></p>
+                <p style="font-size: 12px; color:#555;" id="dicaClique"></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Índice da foto atual (0 a 5). Começa sem nenhuma selecionada.
+        var currentPhotoIndex = null;
+        var totalPhotos = 6;
+
+        // Função que esconde todas as fotos
+        function hideAllPhotos() {
+            for (var i = 1; i <= totalPhotos; i++) {
+                document.getElementById("foto" + i).style.display = "none";
+            }
+        }
+
+        // Mostra a foto de acordo com o índice (0 = foto1, 1 = foto2, etc.)
+        function showPhotoByIndex(index) {
+            hideAllPhotos(); // limpa área
+            currentPhotoIndex = index; // guarda o índice atual
+
+            var caption = "";
+            var dicaClique = "Clique sobre a foto para ver o próximo integrante.";
+
+            switch (index) {
+                case 0:
+                    caption = "Matheus Medrado Ferreira - Desenvolvedor Backend";
+                    document.getElementById("foto1").style.display = "block";
+                    break;
+                case 1:
+                    caption = "Daniel Gentil - Desenvolvedor Frontend";
+                    document.getElementById("foto2").style.display = "block";
+                    break;
+                case 2:
+                    caption = "Victor Souza - Desenvolvedor Frontend";
+                    document.getElementById("foto3").style.display = "block";
+                    break;
+                case 3:
+                    caption = "João Pedro - Desenvolvedor Backend";
+                    document.getElementById("foto4").style.display = "block";
+                    break;
+                case 4:
+                    caption = "Matheus Tabchoury - Desenvolvedor UX/UI";
+                    document.getElementById("foto5").style.display = "block";
+                    break;
+                case 5:
+                    caption = "Giovana Ferreira - Desenvolvedor UX/UI";
+                    document.getElementById("foto6").style.display = "block";
+                    break;
+            }
+
+            document.getElementById("photoCaption").innerHTML = caption;
+            document.getElementById("dicaClique").innerHTML = dicaClique;
+        }
+
+        // Ao clicar em "Exibir Foto", usamos o switch na matrícula
+        function displayMemberPhoto() {
+            var matricula = document.getElementById('matriculaInput').value.toLowerCase().trim();
+
+            // Limpa erros, legenda e fotos
+            document.getElementById("errorMessage").innerHTML = "";
+            document.getElementById("photoCaption").innerHTML = "";
+            document.getElementById("dicaClique").innerHTML = "";
+            hideAllPhotos();
+            currentPhotoIndex = null;
+
+            var index = null;
+
+            // Switch original usando a matrícula digitada
+            switch (matricula) {
+                case '12311bcc054':
+                    index = 0;
+                    break;
+                case '12311bcc062':
+                    index = 1;
+                    break;
+                case '12311bcc038':
+                    index = 2;
+                    break;
+                case '12111bcc004':
+                    index = 3;
+                    break;
+                case '12311bcc066':
+                    index = 4;
+                    break;
+                case '12221bcc033':
+                    index = 5;
+                    break;
+                default:
+                    document.getElementById("errorMessage").innerHTML =
+                        "Matrícula não encontrada. Por favor, digite uma matrícula válida.";
+                    return;
+            }
+
+            // Se achou matrícula válida, mostra foto e legenda pelo índice
+            showPhotoByIndex(index);
+        }
+
+        // Evento de clique nas fotos: passa para a próxima foto da sequência
+        window.addEventListener("DOMContentLoaded", function () {
+            var fotos = document.querySelectorAll(".foto-integrante");
+
+            fotos.forEach(function (foto) {
+                foto.addEventListener("click", function () {
+                    // Se nenhuma foto foi selecionada ainda, não faz nada
+                    if (currentPhotoIndex === null) {
+                        return;
+                    }
+                    // Próximo índice (0..5 em loop)
+                    var nextIndex = (currentPhotoIndex + 1) % totalPhotos;
+                    showPhotoByIndex(nextIndex);
+                });
+            });
+        });
+    </script>
+
+    <footer style="background-color: #b87333; color: white; text-align: center; padding: 10px; margin-top: 20px;">
+        © 2025 - Todos os direitos reservados. Café & Código.
+    </footer>
+
+</body>
+</html>

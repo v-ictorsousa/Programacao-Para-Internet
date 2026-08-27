@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Projeto - Café & Código</title>
+</head>
+
+<body style="background-color: #f7f3ee; font-family: Arial, sans-serif;">
+
+    <header style="background-color: #b87333; color: white; padding: 15px;">
+        <h1>Café & Código</h1>
+        <nav>
+            <a href="perfil.html" style="color: white; margin-right: 15px;">Início</a>
+            <a href="integrantes.html" style="color: white; margin-right: 15px;">Integrantes</a>
+            <a href="cadastro.html" style="color: white;">Cadastro</a>
+        </nav>
+    </header>
+
+    <section style="
+        padding: 20px;
+        background-color: #fffaf3;
+        margin: 20px;
+        border: 2px solid #b87333;
+        border-radius: 10px;
+      ">
+        <h2>Cadastro de Projeto</h2>
+        <p>Preencha todos os campos para cadastrar um novo projeto.</p>
+
+        <form id="formCadastro" onsubmit="return false;">
+            <!-- Primeiro campo com evento focus -->
+            <div style="margin-bottom: 10px;">
+                <label for="nomeProjeto">Nome do Projeto:</label><br>
+                <input type="text" id="nomeProjeto" name="nomeProjeto" required
+                    placeholder="Ex: Café & Código - Plataforma Web"
+                    style="width: 100%; padding: 5px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <label for="responsavel">Responsável pelo Projeto:</label><br>
+                <input type="text" id="responsavel" name="responsavel" required
+                    placeholder="Ex: João Pedro"
+                    style="width: 100%; padding: 5px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <label for="descricaoCurta">Descrição Curta:</label><br>
+                <input type="text" id="descricaoCurta" name="descricaoCurta" required
+                    placeholder="Resumo em uma frase"
+                    style="width: 100%; padding: 5px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <label for="dataInicio">Data de Início:</label><br>
+                <input type="text" id="dataInicio" name="dataInicio" required
+                    placeholder="Ex: 01/03/2025"
+                    style="width: 100%; padding: 5px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <label for="dataFim">Previsão de Término:</label><br>
+                <input type="text" id="dataFim" name="dataFim" required
+                    placeholder="Ex: 30/11/2025"
+                    style="width: 100%; padding: 5px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <label for="tipoProjeto">Tipo de Projeto (define a imagem):</label><br>
+                <select id="tipoProjeto" name="tipoProjeto" style="width: 100%; padding: 5px;" required>
+                    <option value="">Selecione...</option>
+                    <option value="web">Plataforma Web</option>
+                    <option value="mobile">Aplicativo Mobile</option>
+                    <option value="pesquisa">Projeto de Pesquisa</option>
+                    <option value="evento">Evento / Workshop</option>
+                </select>
+            </div>
+
+            <p id="mensagemErroCadastro" style="color: red;"></p>
+
+            <button type="button" onclick="gerarRelatorioCadastro()"
+                style="background-color:#b87333; color:white; padding:8px 16px; border:none; border-radius:4px; cursor:pointer;">
+                Gerar Relatório
+            </button>
+        </form>
+
+        <!-- Aqui aparecerá o relatório -->
+        <div id="relatorioCadastro" style="margin-top: 20px;"></div>
+    </section>
+
+    <script>
+        // Evento focus no primeiro campo
+        window.addEventListener("DOMContentLoaded", function () {
+            var campoNome = document.getElementById("nomeProjeto");
+
+            campoNome.addEventListener("focus", function () {
+                // Só para efeito visual e para mostrar que o evento foi usado
+                this.style.backgroundColor = "#fff1d6";
+            });
+
+            campoNome.addEventListener("blur", function () {
+                // Volta para o normal ao sair do campo (opcional)
+                this.style.backgroundColor = "white";
+            });
+
+            // Dá foco automático ao carregar a página (opcional, mas ajuda)
+            campoNome.focus();
+        });
+
+        function gerarRelatorioCadastro() {
+            var mensagemErro = document.getElementById("mensagemErroCadastro");
+            var relatorioDiv = document.getElementById("relatorioCadastro");
+
+            // Pega todos os inputs de texto dentro do formulário
+            var camposTexto = document.querySelectorAll("#formCadastro input[type='text']");
+            var todosPreenchidos = true;
+
+            camposTexto.forEach(function (campo) {
+                if (campo.value.trim() === "") {
+                    todosPreenchidos = false;
+                }
+            });
+
+            var tipoProjetoSelect = document.getElementById("tipoProjeto");
+            if (tipoProjetoSelect.value === "") {
+                todosPreenchidos = false;
+            }
+
+            if (!todosPreenchidos) {
+                mensagemErro.textContent = "Por favor, preencha todos os campos obrigatórios.";
+                relatorioDiv.innerHTML = "";
+                return;
+            }
+
+            // Se chegou aqui, está tudo preenchido
+            mensagemErro.textContent = "";
+
+            var nomeProjeto = document.getElementById("nomeProjeto").value.trim();
+            var responsavel = document.getElementById("responsavel").value.trim();
+            var descricaoCurta = document.getElementById("descricaoCurta").value.trim();
+            var dataInicio = document.getElementById("dataInicio").value.trim();
+            var dataFim = document.getElementById("dataFim").value.trim();
+            var tipoProjeto = tipoProjetoSelect.value;
+
+            // Define a imagem de acordo com o tipo selecionado
+            var imagemSrc = "";
+            var imagemAlt = "";
+
+            switch (tipoProjeto) {
+                case "web":
+                    imagemSrc = "images/projeto-web.png";
+                    imagemAlt = "Imagem de projeto web";
+                    break;
+                case "mobile":
+                    imagemSrc = "images/projeto-mobile.png";
+                    imagemAlt = "Imagem de aplicativo mobile";
+                    break;
+                case "pesquisa":
+                    imagemSrc = "images/projeto-pesquisa.png";
+                    imagemAlt = "Imagem de projeto de pesquisa";
+                    break;
+                case "evento":
+                    imagemSrc = "images/projeto-evento.png";
+                    imagemAlt = "Imagem de evento ou workshop";
+                    break;
+                default:
+                    imagemSrc = "images/projeto-padrao.png";
+                    imagemAlt = "Imagem padrão de projeto";
+                    break;
+            }
+
+            // Monta o HTML do relatório
+            var htmlRelatorio = "";
+            htmlRelatorio += "<h3>Relatório do Cadastro</h3>";
+            htmlRelatorio += "<p><strong>Nome do Projeto:</strong> " + nomeProjeto + "</p>";
+            htmlRelatorio += "<p><strong>Responsável:</strong> " + responsavel + "</p>";
+            htmlRelatorio += "<p><strong>Descrição Curta:</strong> " + descricaoCurta + "</p>";
+            htmlRelatorio += "<p><strong>Data de Início:</strong> " + dataInicio + "</p>";
+            htmlRelatorio += "<p><strong>Previsão de Término:</strong> " + dataFim + "</p>";
+
+            // Mostra a imagem correspondente ao tipo de projeto escolhido
+            htmlRelatorio += "<div style='margin-top:15px;'>";
+            htmlRelatorio += "<p><strong>Imagem do Tipo de Projeto:</strong></p>";
+            htmlRelatorio += "<img src='" + imagemSrc + "' alt='" + imagemAlt + "' style='max-width:200px; border-radius:8px; border:1px solid #b87333;'>";
+            htmlRelatorio += "</div>";
+
+            relatorioDiv.innerHTML = htmlRelatorio;
+        }
+    </script>
+
+    <footer style="
+        background-color: #b87333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+      ">
+        © 2025 - Todos os direitos reservados. Café & Código.
+    </footer>
+
+</body>
+</html>
